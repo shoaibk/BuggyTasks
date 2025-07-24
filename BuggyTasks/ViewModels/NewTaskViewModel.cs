@@ -7,18 +7,21 @@ namespace BuggyTasks.ViewModels;
 public partial class NewTaskViewModel : ObservableObject
 {
     [ObservableProperty]
-    string newTaskTitle;
+    string newTaskTitle = string.Empty;
 
-    public ICommand AddNewTaskCommand { get; } 
+    public ICommand AddTaskCommand { get; } 
 
     public NewTaskViewModel()
     {
-        AddNewTaskCommand = new RelayCommand(OnAddTask);
+        AddTaskCommand = new RelayCommand(OnAddTask);
     }
 
-    void OnAddTask()
+    async void OnAddTask()
     {
         // Simulate adding a task
         Console.WriteLine($"Added task: {NewTaskTitle}");
+
+        await Shell.Current.GoToAsync("..");
+        
     }
 }
