@@ -2,5 +2,14 @@
        xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
        xmlns:views="clr-namespace:BuggyTasks.Views"
        x:Class="BuggyTasks.AppShell">
-    <ShellContent Title="Home" ContentTemplate="{DataTemplate views:MainPage}" />
+
+    <!-- Visible page in shell UI -->
+    <ShellContent Title="Home" ContentTemplate="{DataTemplate views:MainPage}" Route="main" />
+
+    <!-- Hidden routes for navigation -->
+    <ShellContent ContentTemplate="{DataTemplate views:TaskListPage}" Route="tasklist" />
+    <ShellContent ContentTemplate="{DataTemplate views:NewTaskPage}" Route="newtask" />
+    <ShellContent ContentTemplate="{DataTemplate views:LocationPage}" Route="location" />
+    <ShellContent ContentTemplate="{DataTemplate views:DeviceInfoPage}" Route="deviceinfo" />
+
 </Shell>
