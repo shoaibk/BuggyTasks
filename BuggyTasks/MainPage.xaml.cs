@@ -12,22 +12,22 @@ namespace BuggyTasks.Views
 
         async void OnGoToTaskList(object sender, EventArgs e)
         {
-            await Shell.Current.GoToAsync("tasklist");
+            await Shell.Current.GoToAsync("TaskListPage");
         }
 
         async void OnAddTask(object sender, EventArgs e)
         {
-            await Shell.Current.GoToAsync("newtask");
+            await Shell.Current.GoToAsync("NewTaskPage");
         }
 
         async void OnGetLocation(object sender, EventArgs e)
         {
-            await Shell.Current.GoToAsync("location");
+            await Shell.Current.GoToAsync("LocationPage");
         }
 
         async void OnDeviceInfo(object sender, EventArgs e)
         {
-            await Shell.Current.GoToAsync("deviceinfo");
+            await Shell.Current.GoToAsync("DeviceInfoPage");
         }
     }
 }

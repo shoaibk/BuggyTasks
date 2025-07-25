@@ -7,11 +7,12 @@ namespace BuggyTasks
         public AppShell()
         {
             InitializeComponent();
-            // Optional: if using flyout-style navigation or modal routes, use this instead
-            // Routing.RegisterRoute("newtask", typeof(Views.NewTaskPage));
-            // Routing.RegisterRoute("tasklist", typeof(Views.TaskListPage));
-            // Routing.RegisterRoute("location", typeof(Views.LocationPage));
-            // Routing.RegisterRoute("deviceinfo", typeof(Views.DeviceInfoPage));
+
+            // Register all routes (match class names exactly)
+            Routing.RegisterRoute("TaskListPage", typeof(Views.TaskListPage));
+            Routing.RegisterRoute("NewTaskPage", typeof(Views.NewTaskPage));
+            Routing.RegisterRoute("LocationPage", typeof(Views.LocationPage));
+            Routing.RegisterRoute("DeviceInfoPage", typeof(Views.DeviceInfoPage));
         }
     }
 }
