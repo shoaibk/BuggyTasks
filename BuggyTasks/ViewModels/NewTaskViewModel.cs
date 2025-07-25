@@ -1,24 +1,58 @@
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using BuggyTasks.Services;
 
 namespace BuggyTasks.ViewModels;
 
-public partial class NewTaskViewModel : ObservableObject
+public class NewTaskViewModel: INotifyPropertyChanged
 {
-    [ObservableProperty]
-    string newTaskTitle;
+    private readonly ITaskService _taskService;
+    private string _newTaskTitle = string.Empty;
 
-    public ICommand AddNewTaskCommand { get; } 
-
-    public NewTaskViewModel()
+    public string NewTaskTitle
     {
-        AddNewTaskCommand = new RelayCommand(OnAddTask);
+        get => _newTaskTitle;
+        set
+        {
+            _newTaskTitle = value;
+            OnPropertyChanged();
+        }
     }
 
-    void OnAddTask()
+    public ICommand AddNewTaskCommand { get; }
+
+    public NewTaskViewModel(ITaskService taskService)
     {
-        // Simulate adding a task
-        Console.WriteLine($"Added task: {NewTaskTitle}");
+        _taskService = taskService;
+        AddNewTaskCommand = new Command(async () => await OnAddTaskAsync());
+    }
+
+    async Task OnAddTaskAsync()
+    {
+        if (string.IsNullOrWhiteSpace(NewTaskTitle))
+        {
+            await Application.Current.MainPage.DisplayAlert("Error", "Please enter a task title", "OK");
+            return;
+        }
+
+       
+        _taskService.AddTask(NewTaskTitle);
+        
+       
+        await Application.Current.MainPage.DisplayAlert("Success", $"Task '{NewTaskTitle}' added successfully!", "OK");
+        
+       
+        NewTaskTitle = string.Empty;
+        
+    
+        await Shell.Current.GoToAsync("..");
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

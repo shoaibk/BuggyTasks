@@ -1,19 +1,25 @@
 using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
+using System.ComponentModel;
 using BuggyTasks.Models;
+using BuggyTasks.Services;
 
 namespace BuggyTasks.ViewModels;
 
-public partial class TaskListViewModel : ObservableObject
+public class TaskListViewModel : INotifyPropertyChanged
 {
-    public ObservableCollection<TaskItem> Tasks { get; set; }
+    private readonly ITaskService _taskService;
+    
+    public ObservableCollection<TaskItem> Tasks => _taskService.Tasks;
 
-    public TaskListViewModel()
+    public TaskListViewModel(ITaskService taskService)
     {
-        Tasks = new ObservableCollection<TaskItem>
-        {
-            new TaskItem { Title = "Test Task 1" },
-            new TaskItem { Title = "Test Task 2" }
-        };
+        _taskService = taskService;
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    protected virtual void OnPropertyChanged([System.Runtime.CompilerServices.CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }
