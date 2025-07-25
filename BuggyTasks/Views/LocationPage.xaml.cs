@@ -1,7 +1,6 @@
 using Microsoft.Maui.Controls;
-using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Devices.Sensors; // Correct namespace
 using System;
-using System.Threading.Tasks;
 
 namespace BuggyTasks.Views
 {
@@ -12,42 +11,25 @@ namespace BuggyTasks.Views
             InitializeComponent();
         }
 
-        protected override async void OnAppearing()
-        {
-            base.OnAppearing();
-            await GetLocation();
-        }
-
-        private async Task GetLocation()
+        async void OnGetLocationClicked(object sender, EventArgs e)
         {
             try
             {
-                var location = await Geolocation.GetLastKnownLocationAsync();
+                var request = new GeolocationRequest(GeolocationAccuracy.Medium, TimeSpan.FromSeconds(10));
+                var location = await Geolocation.Default.GetLocationAsync(request);
 
                 if (location != null)
                 {
-                    Console.WriteLine($"Latitude: {location.Latitude}, Longitude: {location.Longitude}");
+                    locationLabel.Text = $"Latitude: {location.Latitude:F6}, Longitude: {location.Longitude:F6}";
                 }
                 else
                 {
-                    Console.WriteLine("No cached location available.");
+                    locationLabel.Text = "Location not found.";
                 }
-            }
-            catch (FeatureNotSupportedException fnsEx)
-            {
-                Console.WriteLine($"Feature not supported: {fnsEx.Message}");
-            }
-            catch (FeatureNotEnabledException fneEx)
-            {
-                Console.WriteLine($"Feature not enabled: {fneEx.Message}");
-            }
-            catch (PermissionException pEx)
-            {
-                Console.WriteLine($"Permission denied: {pEx.Message}");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Unexpected error: {ex.Message}");
+                locationLabel.Text = $"Error: {ex.Message}";
             }
         }
     }
