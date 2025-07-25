@@ -1,13 +1,18 @@
 ﻿using Microsoft.Maui.Controls;
 
-namespace BuggyTasks;
-
-public partial class AppShell : Shell
+namespace BuggyTasks
 {
-    public AppShell()
+    public partial class AppShell : Shell
     {
-        InitializeComponent();
-        // Only one routes registered, you may have more to add
-        Routing.RegisterRoute("NewTaskPage", typeof(Views.NewTaskPage));
+        public AppShell()
+        {
+            InitializeComponent();
+
+            // Register all routes (match class names exactly)
+            Routing.RegisterRoute("TaskListPage", typeof(Views.TaskListPage));
+            Routing.RegisterRoute("NewTaskPage", typeof(Views.NewTaskPage));
+            Routing.RegisterRoute("LocationPage", typeof(Views.LocationPage));
+            Routing.RegisterRoute("DeviceInfoPage", typeof(Views.DeviceInfoPage));
+        }
     }
 }
