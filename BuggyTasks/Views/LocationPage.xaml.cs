@@ -1,5 +1,6 @@
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.ApplicationModel;
+using Microsoft.Maui.Devices.Sensors;
 
 namespace BuggyTasks.Views;
 
@@ -9,19 +10,24 @@ public partial class LocationPage : ContentPage
     {
         InitializeComponent();
     }
-
+    
     protected override void OnAppearing()
     {
         base.OnAppearing();
-        GetLocation(); 
+        _ = GetLocation(); 
     }
-
-    Task GetLocation()
+    
+    async Task GetLocation()
     {
-        var location =  Geolocation.GetLastKnownLocationAsync(); 
+        var location = await Geolocation.GetLastKnownLocationAsync(); 
         if (location != null)
         {
             Console.WriteLine($"Lat: {location.Latitude}, Long: {location.Longitude}");
         }
+    }
+
+    private async void OnBackButton(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("..");
     }
 }
