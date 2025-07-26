@@ -1,5 +1,6 @@
 using Microsoft.Maui.Controls;
 using Microsoft.Maui.Devices;
+using BuggyTasks.ViewModels;
 
 namespace BuggyTasks.Views;
 
@@ -8,7 +9,6 @@ public partial class DeviceInfoPage : ContentPage
     public DeviceInfoPage()
     {
         InitializeComponent();
-        var model = DeviceInfo.Model;
-        var platform = DeviceInfo.Platform.ToString();
+        BindingContext = new DeviceInfoViewModel();
     }
 }
