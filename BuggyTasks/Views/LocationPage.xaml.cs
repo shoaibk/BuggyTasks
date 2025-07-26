@@ -16,9 +16,9 @@ public partial class LocationPage : ContentPage
         GetLocation(); 
     }
 
-    Task GetLocation()
+    async Task GetLocation()
     {
-        var location =  Geolocation.GetLastKnownLocationAsync(); 
+        var location = await Geolocation.GetLastKnownLocationAsync(); 
         if (location != null)
         {
             Console.WriteLine($"Lat: {location.Latitude}, Long: {location.Longitude}");

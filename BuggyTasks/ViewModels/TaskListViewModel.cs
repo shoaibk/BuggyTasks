@@ -6,14 +6,12 @@ namespace BuggyTasks.ViewModels;
 
 public partial class TaskListViewModel : ObservableObject
 {
-    public ObservableCollection<TaskItem> Tasks { get; set; }
-
-    public TaskListViewModel()
+    public static ObservableCollection<TaskItem> SharedTasks { get; } = new ObservableCollection<TaskItem>
     {
-        Tasks = new ObservableCollection<TaskItem>
-        {
-            new TaskItem { Title = "Test Task 1" },
-            new TaskItem { Title = "Test Task 2" }
-        };
-    }
+        new TaskItem { Title = "Test Task 1" },
+        new TaskItem { Title = "Test Task 2" }
+    };
+
+    public ObservableCollection<TaskItem> Tasks => SharedTasks;
+    
 }
