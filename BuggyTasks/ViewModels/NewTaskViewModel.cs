@@ -18,7 +18,7 @@ public partial class NewTaskViewModel : ObservableObject
 
     void OnAddTask()
     {
-        // Simulate adding a task
+
         Console.WriteLine($"Added task: {NewTaskTitle}");
     }
 }

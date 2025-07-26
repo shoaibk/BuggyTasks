@@ -1,4 +1,8 @@
-﻿namespace BuggyTasks;
+﻿using Microsoft.Maui;
+using Microsoft.Maui.Controls;
+using Microsoft.Maui.Controls.PlatformConfiguration;
+
+namespace BuggyTasks;
 
 public partial class App : Application
 {
