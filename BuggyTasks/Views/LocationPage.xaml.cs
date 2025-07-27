@@ -13,15 +13,36 @@ public partial class LocationPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
-        GetLocation(); 
+        _ = GetLocationAsync(); 
     }
 
-    Task GetLocation()
+    private async void OnGetLocationClicked(object sender, EventArgs e)
     {
-        var location =  Geolocation.GetLastKnownLocationAsync(); 
-        if (location != null)
+        await GetLocationAsync();
+    }
+
+    private async Task GetLocationAsync()
+    {
+        try
         {
-            Console.WriteLine($"Lat: {location.Latitude}, Long: {location.Longitude}");
+            var location = await Geolocation.GetLastKnownLocationAsync();
+            if (location != null)
+            {
+                var locationText = $"Lat: {location.Latitude}, Long: {location.Longitude}";
+                LocationLabel.Text = locationText;
+                Console.WriteLine(locationText);
+
+            }
+            else
+            {
+                LocationLabel.Text = "Unable to get location";
+            }
         }
+        catch (Exception ex)
+        {
+
+            LocationLabel.Text = $"Error: {ex.Message}";
+        }
+
     }
 }
