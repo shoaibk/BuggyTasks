@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="BuggyTasks.Views.DeviceInfoPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Device Info">
+    <VerticalStackLayout Spacing="25" Padding="30,0" VerticalOptions="Center">
+        
+        <Label x:Name="TitleLabel" 
+               Text="Device Information"
+               FontSize="32"
+               HorizontalOptions="Center" />
+
+        <Label x:Name="ModelLabel"
+               Text="Model: Loading..."
+               FontSize="18"
+               HorizontalOptions="Center" />
+
+        <Label x:Name="PlatformLabel"
+               Text="Platform: Loading..."
+               FontSize="18"
+               HorizontalOptions="Center" />
+
+        <Label x:Name="VersionLabel"
+               Text="Version: Loading..."
+               FontSize="18"
+               HorizontalOptions="Center" />
+
+        <Label x:Name="ManufacturerLabel"
+               Text="Manufacturer: Loading..."
+               FontSize="18"
+               HorizontalOptions="Center" />
+
+        <Button x:Name="RefreshButton"
+                Text="Refresh Info"
+                Clicked="OnRefreshClicked"
+                HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+</ContentPage>

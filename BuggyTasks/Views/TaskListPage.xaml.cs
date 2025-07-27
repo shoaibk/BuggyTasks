@@ -1,15 +1,21 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using BuggyTasks.ViewModels;
+
 
 namespace BuggyTasks.Views;
 
 public partial class TaskListPage : ContentPage
 {
+    private TaskListViewModel viewModel;
     public TaskListPage()
     {
         InitializeComponent();
+
+        viewModel = new TaskListViewModel();
+        BindingContext = viewModel;
+    }
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        viewModel.RefreshTasks();
     }
 }

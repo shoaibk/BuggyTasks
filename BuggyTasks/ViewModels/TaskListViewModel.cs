@@ -10,10 +10,15 @@ public partial class TaskListViewModel : ObservableObject
 
     public TaskListViewModel()
     {
-        Tasks = new ObservableCollection<TaskItem>
+        Tasks = new ObservableCollection<TaskItem>(NewTaskViewModel.SharedTasks);
+    }
+
+    public void RefreshTasks()
+    {
+        Tasks.Clear();
+        foreach (var task in NewTaskViewModel.SharedTasks)
         {
-            new TaskItem { Title = "Test Task 1" },
-            new TaskItem { Title = "Test Task 2" }
-        };
+            Tasks.Add(task);
+        }
     }
 }
