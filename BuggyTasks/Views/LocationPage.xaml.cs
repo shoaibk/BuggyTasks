@@ -10,18 +10,24 @@ public partial class LocationPage : ContentPage
         InitializeComponent();
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        GetLocation(); 
+        await GetLocation();
     }
 
-    Task GetLocation()
+    private async Task GetLocation()
     {
-        var location =  Geolocation.GetLastKnownLocationAsync(); 
+        var location = await Geolocation.GetLastKnownLocationAsync(); 
+
         if (location != null)
         {
             Console.WriteLine($"Lat: {location.Latitude}, Long: {location.Longitude}");
         }
+        else
+        {
+            Console.WriteLine("Location not available.");
+        }
     }
+
 }
